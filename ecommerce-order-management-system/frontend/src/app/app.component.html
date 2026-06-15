@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">E-Commerce Order Management System</h2>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card p-3 mb-4">
+        <h5>Add Product</h5>
+        <form (ngSubmit)="saveProduct()">
+          <input class="form-control mb-2" placeholder="Name" [(ngModel)]="product.name" name="name">
+          <input class="form-control mb-2" placeholder="Brand" [(ngModel)]="product.brand" name="brand">
+          <input class="form-control mb-2" placeholder="Category" [(ngModel)]="product.category" name="category">
+          <input class="form-control mb-2" type="number" placeholder="Price" [(ngModel)]="product.price" name="price">
+          <input class="form-control mb-2" type="number" placeholder="Stock" [(ngModel)]="product.stock" name="stock">
+          <button class="btn btn-primary">Save Product</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3 mb-4">
+        <h5>Create Order</h5>
+        <form (ngSubmit)="createOrder()">
+          <input class="form-control mb-2" placeholder="Customer Name" [(ngModel)]="order.customerName" name="customerName">
+          <input class="form-control mb-2" placeholder="Customer Email" [(ngModel)]="order.customerEmail" name="customerEmail">
+          <select class="form-control mb-2" [(ngModel)]="order.productId" name="productId">
+            <option [value]="0">Select Product</option>
+            <option *ngFor="let p of products" [value]="p.id">{{ p.name }} - {{ p.price }}</option>
+          </select>
+          <input class="form-control mb-2" type="number" placeholder="Quantity" [(ngModel)]="order.quantity" name="quantity">
+          <button class="btn btn-success">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <h5>Products</h5>
+  <table class="table table-bordered bg-white">
+    <thead><tr><th>ID</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.brand }}</td><td>{{ p.category }}</td><td>{{ p.price }}</td><td>{{ p.stock }}</td>
+        <td><button class="btn btn-sm btn-danger" (click)="deleteProduct(p.id)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h5>Orders</h5>
+  <table class="table table-striped bg-white">
+    <thead><tr><th>ID</th><th>Customer</th><th>Email</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.id }}</td><td>{{ o.customerName }}</td><td>{{ o.customerEmail }}</td><td>{{ o.product?.name }}</td><td>{{ o.quantity }}</td><td>{{ o.totalAmount }}</td><td>{{ o.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
